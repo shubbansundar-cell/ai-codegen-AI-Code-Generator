@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>AI Code Generator</title>
+</head>
+<body>
+  <h2>AI Code Generator (CodeGen 350M)</h2>
+  <textarea id="prompt" rows="6" cols="80" placeholder="e.g., # Write a Python function to calculate factorial"></textarea><br>
+  <button onclick="generateCode()">Generate Code</button>
+  <h3>Generated Code:</h3>
+  <pre id="output" style="background:#f4f4f4;padding:10px;border:1px solid #ccc;"></pre>
+
+  <script>
+    async function generateCode() {
+      const prompt = document.getElementById('prompt').value;
+      const response = await fetch('/generate', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({prompt: prompt})
+      });
+      const data = await response.json();
+      document.getElementById('output').innerText = data.code;
+    }
+  </script>
+</body>
+</html>
